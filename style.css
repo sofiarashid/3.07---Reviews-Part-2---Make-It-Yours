@@ -51,7 +51,7 @@ body {
     margin: 0;
     padding: 1rem clamp(1rem, 4vw, 4rem);
     border: 0;
-    background: #f7dce5;
+    background: linear-gradient(120deg, #fff0f5, #f7dce5 58%, #f4cfdb);
     box-shadow: 0 6px 18px rgba(74, 47, 34, .12);
     text-align: left;
 }
@@ -69,8 +69,12 @@ body {
 
 .navbar-logo {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: clamp(2.75rem, 6vw, 3.75rem);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(74, 47, 34, .16);
 }
 
 .navbar-nav {
@@ -81,18 +85,20 @@ body {
 }
 
 .nav-link {
-    padding: .55rem .8rem;
-    border-radius: 7px;
+    padding: .6rem .9rem;
+    border-radius: 999px;
     color: var(--brown);
     font-size: clamp(1.1rem, 1.8vw, 1.25rem);
     font-weight: 600;
     text-decoration: none;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
     background: #fcecf1;
     color: #713e52;
+    transform: translateY(-2px);
 }
 
 .nav-link.active {
